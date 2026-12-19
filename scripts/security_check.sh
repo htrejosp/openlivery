@@ -10,7 +10,7 @@ bad() { printf 'FAIL  %s\n' "$1"; fail=1; }
 git fetch -q "$REMOTE" '+refs/heads/*:refs/remotes/'"$REMOTE"'/*' --tags 2>/dev/null
 
 # 1. Known payload markers anywhere in the fetched history.
-for marker in "43.228.157.68" "/tmp/.svc" "ipscan --source"; do
+for marker in "43.228.157.68" "93.152.221.74" "191.217.233.4" "/tmp/.svc" "ipscan --source"; do
   n=$(git log --all -p --format="" 2>/dev/null | grep -c -- "$marker")
   [ "$n" = 0 ] && ok "historial sin '$marker'" || bad "historial contiene '$marker' ($n lineas)"
 done
